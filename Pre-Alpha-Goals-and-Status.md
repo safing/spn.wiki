@@ -2,7 +2,7 @@ _Disclaimer_: Please keep in mind that the SPN is in _pre-alpha_ testing. This m
 
 ## Testing Goals
 
-- `v0.2.3`: Testing connectivity to the primary SPN Hub. If you see `Connected to <IP>` in the Dashboard everything we expect to work actually works!
+- Portmaster `v0.5.2` / SPN `v0.2.3`: Testing connectivity to the primary SPN Hub. If you see `Connected to <IP>` in the Dashboard everything we expect to work actually works!
 
 ## Known Issues
 
