@@ -1,0 +1,1 @@
+Here you can find resources about the current status of the project and known issues.
