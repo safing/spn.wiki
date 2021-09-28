@@ -1,23 +1,33 @@
-_Disclaimer_: Please keep in mind that the SPN is in _pre-alpha_ testing. This means that it is in no way suitable for production use or for sensitive data. While we don't keep logs, there might be malfunction that leak data. Also, there are still a lot of features that are missing in order to reach the advertised functionality.
+⚠ The SPN is in broad testing phase. Please be aware that we cannot guarantee full privacy until all aspects have been thoroughly tested and confirmed.
+
+updated for SPN v0.3.0
 
 ## Testing Goals
 
-- Portmaster `v0.5.2` / SPN `v0.2.3`: Testing connectivity to the primary SPN Hub. If you see `Connected to <IP>` in the Dashboard everything we expect to work actually works!
+- Portmaster `v0.7.0` / SPN `v0.3.0`:
+  - Should work:
+    - Check if the Portmaster can successfully connect to the SPN.
+    - Normal browsing of websites.
+  - Under investigation:
+    - Big file downloads.
+    - Video streaming.
+    - UDP based applications.
 
 ## Known Issues
 
-- The client may select an exit hub that is currently offline or not reachable.
-- Lots of concurrent connections break the client. Eg. browsing to "big" websites.
+- ⚠ The SPN re-uses connections to nodes. Due to missing route evaluation during routing calculation we currently cannot guarantee the minimum three hops.
+- ⚠ Speeds might vary greatly as we don't know the resource profile of the SPN yet.
+- For stability, the client is artificially more sequential in order to provide more stability. This might lead to lag when lots of connections are initiated at the same time. Eg. when browsing to "big" websites.
 
-updated for v0.2.3
+## How To Report Bugs
 
-## Planned Features
+Please report bugs [here](https://github.com/safing/spn/issues).
 
-In no particular order:
-- Improve connection state handling
-- Improve routing map: add status to all hubs in map, only regard reachable hubs for routing
-- Routing profiles and routing guarantees (currently we only route on fastest path without constraints)
-- UDP support
-- Support for community hosted hubs
-- Improve link level packaging
+## Next Steps
 
+- Check if existing routes are compatible during routing calculation.
+- Configure internal route cost calculation to improve route selection.
+- Check exit policy during route calculation to prevent error when connecting.
+- Check entry policy when selecting home hub (entry node) to prevent error when connecting.
+- Add encryption detection and limit unencrypted connections to trusted hubs (nodes).
+- First performance improvements.
